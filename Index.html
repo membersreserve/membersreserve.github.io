@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home Care Gauteng</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1A18;
+    --green: #3D6B4F;
+    --green-light: #5A8F6E;
+    --green-pale: #E8F0EB;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --text: #2C2C2A;
+    --muted: #7A7A74;
+    --white: #FFFFFF;
+    --border: #D8D0C0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--white); font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,107,79,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 620px; position: relative; z-index: 2; animation: fadeUp 0.8s ease; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    color: var(--white);
+    line-height: 1.08;
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    color: #B0ADA6;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    padding: 14px 32px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-image {
+    position: absolute;
+    right: 0; top: 0;
+    width: 42%;
+    height: 100%;
+    background: linear-gradient(135deg, #2A4038 0%, #1A2E24 50%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-image-inner {
+    font-size: 9rem;
+    opacity: 0.15;
+    filter: blur(1px);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SERVICES PAGE */
+  .page-hero {
+    background: var(--dark);
+    padding: 70px 40px 60px;
+    text-align: center;
+  }
+  .page-hero h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .page-hero h2 em { color: var(--gold); font-style: normal; }
+  .page-hero p { color: #B0ADA6; font-size: 1rem; font-weight: 300; }
+
+  .services-grid {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px 30px;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); border-color: var(--green); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 12px; color: var(--dark); }
+  .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; font-weight: 300; }
+  .service-price {
+    margin-top: 20px;
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+
+  /* BOOKING PAGE */
+  .booking-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 48px;
+    gap: 0;
+  }
+  .step-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .step-dot.active { background: var(--green); color: white; }
+  .step-dot.done { background: var(--dark); color: var(--gold); }
+  .step-line { flex: 1; height: 2px; background: var(--border); transition: background 0.3s; }
+  .step-line.done { background: var(--dark); }
+  .step-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .step-group { display: flex; flex-direction: column; align-items: center; }
+
+  .form-step { display: none; animation: fadeUp 0.4s ease; }
+  .form-step.active { display: block; }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .form-subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 36px; font-weight: 300; }
+
+  .form-group { margin-bottom: 22px; }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 7px; letter-spacing: 0.04em; text-transform: uppercase; }
+  input, select, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(61,107,79,0.1); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .services-check { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .service-checkbox {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+  }
+  .service-checkbox.selected { border-color: var(--green); background: var(--green-pale); }
+  .service-checkbox input[type=checkbox] { display: none; }
+  .service-checkbox .cb-icon { font-size: 1.3rem; }
+  .service-checkbox .cb-label { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .service-checkbox .cb-check {
+    margin-left: auto;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .service-checkbox.selected .cb-check { background: var(--green); border-color: var(--green); color: white; }
+
+  .info-box {
+    background: linear-gradient(135deg, #E8F0EB 0%, #D8EBE0 100%);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 0.88rem;
+    color: var(--green);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .btn-row { display: flex; gap: 14px; margin-top: 36px; }
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--dark); }
+  .btn-next {
+    background: var(--green);
+    color: white;
+    padding: 13px 36px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    flex: 1;
+  }
+  .btn-next:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* CONFIRMATION */
+  .confirm-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .confirm-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .confirm-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; }
+  .confirm-label { color: var(--muted); font-weight: 400; }
+  .confirm-value { font-weight: 600; color: var(--dark); text-align: right; }
+
+  /* SUCCESS */
+  .success-screen {
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .success-icon { font-size: 5rem; margin-bottom: 24px; animation: pop 0.5s ease; }
+  @keyframes pop { 0%{transform:scale(0)} 80%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  .success-screen h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 14px; color: var(--dark); }
+  .success-screen p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 10px; font-weight: 300; }
+  .ref-number { background: var(--dark); color: var(--gold); display: inline-block; padding: 8px 24px; border-radius: 6px; font-weight: 700; letter-spacing: 0.1em; font-size: 1rem; margin: 14px 0 28px; }
+
+  /* ABOUT */
+  .about-content { max-width: 800px; margin: 0 auto; padding: 60px 40px; }
+  .about-content h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 20px; }
+  .about-content p { color: var(--muted); line-height: 1.8; margin-bottom: 18px; font-weight: 300; }
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .trust-card { background: var(--white); border-radius: 12px; padding: 28px 24px; text-align: center; border: 1px solid var(--border); }
+  .trust-icon { font-size: 2rem; margin-bottom: 12px; }
+  .trust-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; }
+  .trust-card p { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #888;
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 0.82rem;
+    margin-top: 60px;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 60px 20px; }
+    .hero-image { display: none; }
+    .services-grid { padding: 40px 20px; }
+    .booking-wrap { padding: 40px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-check { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .about-content { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Home<span>Care</span> <span style="color:var(--gold);font-size:0.7rem;font-weight:300;letter-spacing:0.1em;">GAUTENG</span></div>
+  <div class="nav-links">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('services')">Services</a>
+    <a onclick="showSection('booking')">Book Now</a>
+    <a onclick="showSection('about')">About</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-content">
+      <!-- EDIT: Change the badge text below -->
+      <div class="hero-badge">✦ Available in Gauteng</div>
+
+      <!-- EDIT: Change the main headline below -->
+      <h1>Your Home,<br/><em>Cared For.</em><br/>While You're Away.</h1>
+
+      <!-- EDIT: Change the description paragraph below -->
+      <p>Professional house-sitting and property care services you can trust. We keep your home, pets, garden, and vehicles in perfect condition — so you can travel without worry.</p>
+
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('booking')">Book a Service</button>
+        <button class="btn-outline" onclick="showSection('services')">View Services</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-inner">🏡</div>
+    </div>
+  </div>
+
+  <!-- Services strip -->
+  <div style="background:var(--white); padding:48px 40px; border-bottom:1px solid var(--border);">
+    <p style="text-align:center; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:32px; font-weight:600;">What We Offer</p>
+    <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap;">
+      <div style="text-align:center;"><div style="font-size:2.2rem;margin-bottom:8px;">🏠</div><div style="font-size:0.85rem;font-weight:600;color:var(--dark);">House Sitting</div></div>
+      <div style="text-align:center;"><div style="font-size:2.2rem;margin-bottom:8px;">🐾</div><div style="font-size:0.85rem;font-weight:600;color:var(--dark);">Pet Watching</div></div>
+      <div style="text-align:center;"><div style="font-size:2.2rem;margin-bottom:8px;">🚗</div><div style="font-size:0.85rem;font-weight:600;color:var(--dark);">Vehicle Check</div></div>
+      <div style="text-align:center;"><div style="font-size:2.2rem;margin-bottom:8px;">🌿</div><div style="font-size:0.85rem;font-weight:600;color:var(--dark);">Garden Care</div></div>
+      <div style="text-align:center;"><div style="font-size:2.2rem;margin-bottom:8px;">🧹</div><div style="font-size:0.85rem;font-weight:600;color:var(--dark);">House Cleaning</div></div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div style="padding:70px 40px; max-width:900px; margin:0 auto; text-align:center;">
+    <p style="font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:12px; font-weight:600;">Simple Process</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; margin-bottom:50px;">How It Works</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:32px;">
+      <div>
+        <div style="width:56px;height:56px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">1</div>
+        <h4 style="font-weight:600;margin-bottom:8px;">Book Online</h4>
+        <!-- EDIT: Change step descriptions below -->
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;font-weight:300;">Select your dates, services, and fill in your details through our simple booking form.</p>
+      </div>
+      <div>
+        <div style="width:56px;height:56px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">2</div>
+        <h4 style="font-weight:600;margin-bottom:8px;">Property Assessment</h4>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;font-weight:300;">Our team visits your property before your departure to understand your home and build trust.</p>
+      </div>
+      <div>
+        <div style="width:56px;height:56px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">3</div>
+        <h4 style="font-weight:600;margin-bottom:8px;">We Care For Your Home</h4>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;font-weight:300;">While you're away, your dedicated carer maintains your home exactly as agreed.</p>
+      </div>
+      <div>
+        <div style="width:56px;height:56px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">4</div>
+        <h4 style="font-weight:600;margin-bottom:8px;">You Return Happy</h4>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;font-weight:300;">Come home to a well-kept property, happy pets, and a maintained garden — as if you never left.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:0 40px 70px;">
+    <button class="btn-primary" onclick="showSection('booking')" style="font-size:1rem; padding:16px 48px;">Get Started — Book Today</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES PAGE
+     EDIT: Update the price labels e.g. "From R250/day"
+     ============================================================ -->
+<div id="services" class="section">
+  <div class="page-hero">
+    <h2>Our <em>Services</em></h2>
+    <p>Professional home care — tailored to your needs, available across Gauteng.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3>House Sitting</h3>
+      <p>Our primary service. A trusted carer stays at or regularly visits your property, ensuring security, mail collection, and overall upkeep while you're away.</p>
+      <!-- EDIT: Replace "Price set by owner" with your actual price e.g. "From R300 / day" -->
+      <span class="service-price">Price set by owner</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🐾</span>
+      <h3>Pet Watching</h3>
+      <p>Feeding, walking, companionship and love for your furry family members. We treat your pets as our own — keeping them comfortable and safe in their home environment.</p>
+      <span class="service-price">Price set by owner</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚗</span>
+      <h3>Vehicle Check</h3>
+      <p>Regular starting and running of your vehicle to maintain battery health and engine condition. Your car will be ready to go when you return.</p>
+      <span class="service-price">Price set by owner</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌿</span>
+      <h3>Garden Maintenance</h3>
+      <p>Watering, pruning, and general garden upkeep. Your plants and lawn will remain healthy and beautiful throughout your absence.</p>
+      <span class="service-price">Price set by owner</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧹</span>
+      <h3>House Cleaning</h3>
+      <p>Scheduled cleaning of your home during and after your time away — so you return to a fresh, clean space without lifting a finger.</p>
+      <span class="service-price">Price set by owner</span>
+    </div>
+    <div class="service-card" style="background:var(--dark); border-color:var(--dark);">
+      <span class="service-icon">✦</span>
+      <h3 style="color:var(--white);">Custom Package</h3>
+      <p style="color:#999;">Need a combination of services? We'll tailor a package specifically for your property and requirements. Just let us know when booking.</p>
+      <button class="btn-primary" onclick="showSection('booking')" style="margin-top:20px;width:100%;">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BOOKING PAGE
+     ============================================================ -->
+<div id="booking" class="section">
+  <div class="page-hero">
+    <h2><em>Book</em> a Service</h2>
+    <p>Fill in your details below. We'll be in touch to arrange a property assessment.</p>
+  </div>
+
+  <div class="booking-wrap" id="bookingWrap">
+    <div class="progress-bar">
+      <div class="step-group"><div class="step-dot active" id="dot1">1</div><div class="step-label">Services</div></div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-group"><div class="step-dot" id="dot2">2</div><div class="step-label">Dates</div></div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-group"><div class="step-dot" id="dot3">3</div><div class="step-label">Details</div></div>
+      <div class="step-line" id="line3"></div>
+      <div class="step-group"><div class="step-dot" id="dot4">4</div><div class="step-label">Confirm</div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="form-step active" id="step1">
+      <div class="form-title">Select Services</div>
+      <div class="form-subtitle">Choose all the services you'd like — we'll build the right package for you.</div>
+      <div class="services-check">
+        <div class="service-checkbox" onclick="toggleService(this, 'house-sitting')">
+          <input type="checkbox"/><span class="cb-icon">🏠</span><span class="cb-label">House Sitting</span><span class="cb-check">✓</span>
+        </div>
+        <div class="service-checkbox" onclick="toggleService(this, 'pet-watching')">
+          <input type="checkbox"/><span class="cb-icon">🐾</span><span class="cb-label">Pet Watching</span><span class="cb-check">✓</span>
+        </div>
+        <div class="service-checkbox" onclick="toggleService(this, 'vehicle-check')">
+          <input type="checkbox"/><span class="cb-icon">🚗</span><span class="cb-label">Vehicle Check</span><span class="cb-check">✓</span>
+        </div>
+        <div class="service-checkbox" onclick="toggleService(this, 'garden')">
+          <input type="checkbox"/><span class="cb-icon">🌿</span><span class="cb-label">Garden Maintenance</span><span class="cb-check">✓</span>
+        </div>
+        <div class="service-checkbox" onclick="toggleService(this, 'cleaning')">
+          <input type="checkbox"/><span class="cb-icon">🧹</span><span class="cb-label">House Cleaning</span><span class="cb-check">✓</span>
+        </div>
+      </div>
+      <div id="serviceError" style="color:#C0392B;font-size:0.85rem;margin-top:12px;display:none;">Please select at least one service.</div>
+      <div class="btn-row"><button class="btn-next" onclick="nextStep(1)">Continue →</button></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" id="step2">
+      <div class="form-title">Select Dates</div>
+      <div class="form-subtitle">When are you leaving and returning?</div>
+      <div class="info-box">🗓️ Our team will arrange a <strong>property assessment visit</strong> before your departure date — a quick walkthrough to ensure we understand your home before you leave.</div>
+      <div class="form-row">
+        <div class="form-group"><label>Departure Date</label><input type="date" id="dateFrom"/></div>
+        <div class="form-group"><label>Return Date</label><input type="date" id="dateTo"/></div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Assessment Date</label>
+        <input type="date" id="assessDate"/>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px;">Must be before your departure. Our team will confirm this date.</div>
+      </div>
+      <div id="dateError" style="color:#C0392B;font-size:0.85rem;margin-top:4px;display:none;">Please fill in all dates correctly.</div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep(2)">← Back</button>
+        <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step" id="step3">
+      <div class="form-title">Your Details</div>
+      <div class="form-subtitle">Tell us about yourself and your property.</div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="firstName" placeholder="e.g. Thabo"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="lastName" placeholder="e.g. Nkosi"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="e.g. 072 000 0000"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="e.g. you@email.com"/></div>
+      </div>
+      <div class="form-group"><label>Property Address</label><input type="text" id="address" placeholder="Street, Suburb, Gauteng"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Area / Suburb</label><input type="text" id="suburb" placeholder="e.g. Sandton, Pretoria, Soweto"/></div>
+        <div class="form-group">
+          <label>Property Type</label>
+          <select id="propType">
+            <option value="">Select type</option>
+            <option>House</option>
+            <option>Townhouse</option>
+            <option>Apartment / Flat</option>
+            <option>Small Holding / Plot</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea id="notes" placeholder="Any special instructions, security info, pets, gate codes, or anything we should know..."></textarea></div>
+      <div id="detailsError" style="color:#C0392B;font-size:0.85rem;margin-top:4px;display:none;">Please fill in all required fields.</div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep(3)">← Back</button>
+        <button class="btn-next" onclick="nextStep(3)">Review Booking →</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="form-step" id="step4">
+      <div class="form-title">Review & Confirm</div>
+      <div class="form-subtitle">Please check your booking details before submitting.</div>
+      <div class="confirm-card"><h3>📋 Services Selected</h3><div id="confirmServices"></div></div>
+      <div class="confirm-card">
+        <h3>🗓️ Dates</h3>
+        <div class="confirm-row"><span class="confirm-label">Departure</span><span class="confirm-value" id="confirmFrom"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Return</span><span class="confirm-value" id="confirmTo"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Assessment Visit</span><span class="confirm-value" id="confirmAssess"></span></div>
+      </div>
+      <div class="confirm-card">
+        <h3>👤 Contact Details</h3>
+        <div class="confirm-row"><span class="confirm-label">Name</span><span class="confirm-value" id="confirmName"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Phone</span><span class="confirm-value" id="confirmPhone"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Email</span><span class="confirm-value" id="confirmEmail"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Address</span><span class="confirm-value" id="confirmAddress"></span></div>
+        <div class="confirm-row"><span class="confirm-label">Property Type</span><span class="confirm-value" id="confirmProp"></span></div>
+      </div>
+      <div class="info-box">✅ By submitting, you agree to our property assessment process. A team member will contact you within <strong>24 hours</strong> to confirm your booking.</div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep(4)">← Back</button>
+        <button class="btn-next" onclick="submitBooking()">Confirm Booking ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-screen" id="successScreen" style="display:none;">
+    <div class="success-icon">🏡</div>
+    <h2>Booking Received!</h2>
+    <p>Thank you for choosing HomeCare Gauteng. Your booking has been submitted successfully.</p>
+    <p>A team member will contact you within <strong>24 hours</strong> to confirm your dates and schedule the property assessment visit.</p>
+    <div class="ref-number" id="refNumber"></div>
+    <p style="font-size:0.82rem;color:var(--muted);">Please save your reference number for future queries.</p>
+    <br/>
+    <button class="btn-primary" onclick="resetBooking()" style="margin-top:8px;">Make Another Booking</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT PAGE
+     EDIT: Update the paragraphs with your real story
+     ============================================================ -->
+<div id="about" class="section">
+  <div class="page-hero">
+    <h2>About <em>Us</em></h2>
+    <p>A trustworthy home care service rooted in Gauteng.</p>
+  </div>
+  <div class="about-content">
+    <!-- EDIT: Update these paragraphs with your own story -->
+    <h2>We Keep Your Home Safe While You Live Your Life</h2>
+    <p>HomeCare Gauteng was founded with a simple mission: give homeowners the freedom to travel, work, and explore — without the stress of leaving their property unattended. Whether you're away for a weekend or several months, we provide reliable, professional care for your home and everything in it.</p>
+    <p>We currently serve clients across Gauteng province and are committed to building genuine trust with every homeowner we work with. Our pre-service property assessment isn't just a formality — it's a cornerstone of our process, ensuring that both you and our team are comfortable and prepared before you leave.</p>
+    <p>As we grow and prove ourselves in the community, we plan to expand our footprint across South Africa. But for now, we're focused on doing outstanding work right here in Gauteng.</p>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">🔒</div>
+        <h4>Trusted & Vetted</h4>
+        <p>All our carers are personally vetted and background-checked before placement.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🤝</div>
+        <h4>Pre-Service Assessment</h4>
+        <p>We meet you and your property before every booking — building real trust before you leave.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📍</div>
+        <h4>Gauteng Based</h4>
+        <p>Proudly local and community-focused. We know Gauteng — and we're here to serve it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     EDIT: Add your phone number, email and social media links
+     ============================================================ -->
+<footer>
+  <!-- EDIT: Replace with your real contact details -->
+  <p>© 2025 <span>HomeCare Gauteng</span> — Proudly South African · Available across Gauteng</p>
+  <p style="margin-top:6px;font-size:0.75rem;">
+    <!-- EDIT: Add your phone & email below -->
+    📞 Your Phone Number &nbsp;|&nbsp; ✉️ your@email.com
+  </p>
+</footer>
+
+<script>
+  const selectedServices = new Set();
+  let currentStep = 1;
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleService(el, key) {
+    el.classList.toggle('selected');
+    if (selectedServices.has(key)) selectedServices.delete(key);
+    else selectedServices.add(key);
+  }
+
+  function updateProgress(step) {
+    for (let i = 1; i <= 4; i++) {
+      const dot = document.getElementById('dot' + i);
+      dot.classList.remove('active', 'done');
+      if (i < step) dot.classList.add('done');
+      else if (i === step) dot.classList.add('active');
+    }
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('line' + i).classList.toggle('done', i < step);
+    }
+  }
+
+  function showStep(step) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+    updateProgress(step);
+    currentStep = step;
+  }
+
+  function nextStep(from) {
+    if (from === 1) {
+      if (selectedServices.size === 0) { document.getElementById('serviceError').style.display = 'block'; return; }
+      document.getElementById('serviceError').style.display = 'none';
+      showStep(2);
+    } else if (from === 2) {
+      const df = document.getElementById('dateFrom').value;
+      const dt = document.getElementById('dateTo').value;
+      const da = document.getElementById('assessDate').value;
+      if (!df || !dt || !da || df >= dt || da >= df) { document.getElementById('dateError').style.display = 'block'; return; }
+      document.getElementById('dateError').style.display = 'none';
+      showStep(3);
+    } else if (from === 3) {
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const ph = document.getElementById('phone').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const ad = document.getElementById('address').value.trim();
+      const pt = document.getElementById('propType').value;
+      if (!fn || !ln || !ph || !em || !ad || !pt) { document.getElementById('detailsError').style.display = 'block'; return; }
+      document.getElementById('detailsError').style.display = 'none';
+      populateConfirm();
+      showStep(4);
+    }
+  }
+
+  function prevStep(from) { showStep(from - 1); }
+
+  const serviceNames = {
+    'house-sitting': '🏠 House Sitting',
+    'pet-watching': '🐾 Pet Watching',
+    'vehicle-check': '🚗 Vehicle Check',
+    'garden': '🌿 Garden Maintenance',
+    'cleaning': '🧹 House Cleaning'
+  };
+
+  function formatDate(d) {
+    const [y, m, day] = d.split('-');
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+  }
+
+  function populateConfirm() {
+    document.getElementById('confirmServices').innerHTML = [...selectedServices].map(s =>
+      `<div class="confirm-row"><span class="confirm-value">${serviceNames[s]}</span></div>`
+    ).join('');
+    document.getElementById('confirmFrom').textContent = formatDate(document.getElementById('dateFrom').value);
+    document.getElementById('confirmTo').textContent = formatDate(document.getElementById('dateTo').value);
+    document.getElementById('confirmAssess').textContent = formatDate(document.getElementById('assessDate').value);
+    document.getElementById('confirmName').textContent = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+    document.getElementById('confirmPhone').textContent = document.getElementById('phone').value;
+    document.getElementById('confirmEmail').textContent = document.getElementById('email').value;
+    document.getElementById('confirmAddress').textContent = document.getElementById('address').value + (document.getElementById('suburb').value ? ', ' + document.getElementById('suburb').value : '');
+    document.getElementById('confirmProp').textContent = document.getElementById('propType').value;
+  }
+
+  function submitBooking() {
+    const ref = 'HC-' + Math.floor(10000 + Math.random() * 90000);
+    document.getElementById('bookingWrap').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('refNumber').textContent = ref;
+    window.scrollTo(0, 0);
+  }
+
+  function resetBooking() {
+    selectedServices.clear();
+    document.querySelectorAll('.service-checkbox').forEach(el => el.classList.remove('selected'));
+    ['dateFrom','dateTo','assessDate','firstName','lastName','phone','email','address','suburb','notes'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('propType').value = '';
+    document.getElementById('bookingWrap').style.display = 'block';
+    document.getElementById('successScreen').style.display = 'none';
+    showStep(1);
+  }
+
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('dateFrom').min = today;
+  document.getElementById('dateTo').min = today;
+  document.getElementById('assessDate').min = today;
+</script>
+</body>
+</html>
